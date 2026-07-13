@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 90-Day Challenge — Action Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1015; --panel:#171A22; --panel-2:#1D212C;
+    --line:rgba(255,255,255,0.09); --line-soft:rgba(255,255,255,0.05);
+    --text:#F2F3F7; --text-dim:#8B90A6; --text-dimmer:#5C6178;
+    --p1:#4FD1C5; --p2:#FF6B6B; --p3:#FFC94D;
+    --vidpal:#7C6CFF; --vidpal-soft:rgba(124,108,255,0.12);
+    --flag:#FF3B5C;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 24px;}
+
+  /* HERO */
+  .hero{padding:60px 0 34px; border-bottom:1px solid var(--line);}
+  .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); display:flex; align-items:center; gap:9px;}
+  .eyebrow .rec{width:8px;height:8px;border-radius:50%;background:var(--flag); animation:blink 1.6s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  h1{font-size:clamp(36px,6vw,58px); font-weight:700; line-height:1.03; letter-spacing:-0.02em; margin-top:14px;}
+  .hero-sub{color:var(--text-dim); font-size:16px; line-height:1.6; margin-top:16px; max-width:600px;}
+
+  .progress-wrap{margin-top:30px;}
+  .progress-label{display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-dim); margin-bottom:8px;}
+  .progress-track{height:8px; background:var(--panel-2); border-radius:100px; overflow:hidden;}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--p1), var(--vidpal)); border-radius:100px; transition:width .3s;}
+
+  /* QUICK NAV */
+  .nav-strip{
+    position:sticky; top:0; z-index:10;
+    background:rgba(14,16,21,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+    margin-top:30px;
+  }
+  .nav-scroll{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px;}
+  .nav-pill{
+    flex-shrink:0; font-family:'JetBrains Mono',monospace; font-size:11px;
+    padding:6px 11px; border-radius:100px; border:1px solid var(--line);
+    background:transparent; color:var(--text-dim); text-decoration:none; white-space:nowrap;
+    cursor:pointer; transition:border-color .15s, color .15s;
+  }
+  .nav-pill:hover{border-color:var(--text-dim); color:var(--text);}
+  .nav-pill.done{color:var(--p1); border-color:var(--p1);}
+
+  /* WEEK CARD */
+  .week{padding:46px 0; border-bottom:1px solid var(--line); scroll-margin-top:70px;}
+  .week-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .week-tag{display:flex; align-items:center; gap:10px;}
+  .swatch{width:9px;height:9px;border-radius:2px;}
+  .phase-name{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-dim); font-family:'JetBrains Mono',monospace;}
+  .week-day{font-size:12px; color:var(--text-dimmer); font-family:'JetBrains Mono',monospace;}
+  .week-title{font-size:clamp(24px,3.2vw,32px); font-weight:700; margin-top:10px;}
+  .week-context{color:var(--text-dim); font-size:14.5px; line-height:1.6; margin-top:10px; max-width:600px;}
+
+  .checklist{margin-top:24px; display:grid; gap:2px;}
+  .check-item{
+    display:flex; align-items:flex-start; gap:12px;
+    padding:12px 14px; border-radius:9px; cursor:pointer;
+    transition:background .15s;
+  }
+  .check-item:hover{background:var(--panel-2);}
+  .check-box{
+    width:19px; height:19px; border-radius:5px; border:1.5px solid var(--text-dimmer);
+    flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center;
+    transition:all .15s; font-size:12px; color:transparent;
+  }
+  .check-item.checked .check-box{background:var(--p1); border-color:var(--p1); color:#0E1015;}
+  .check-text{font-size:14.5px; line-height:1.5;}
+  .check-item.checked .check-text{color:var(--text-dimmer); text-decoration:line-through;}
+
+  .vidpal-box{
+    margin-top:22px; padding:20px 22px;
+    background:var(--vidpal-soft); border-left:3px solid var(--vidpal);
+    border-radius:10px;
+  }
+  .vidpal-label{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.07em; color:var(--vidpal); font-weight:700;
+  }
+  .vidpal-mark{width:6px;height:6px;border-radius:50%;background:var(--vidpal);}
+  .vidpal-text{font-size:14.5px; color:var(--text); margin-top:9px; line-height:1.6;}
+  .vidpal-compare{
+    margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  }
+  .compare-cell{font-size:12.5px; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,0.18); line-height:1.5;}
+  .compare-cell .cc-label{font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px; display:block;}
+  .compare-cell.manual .cc-label{color:var(--text-dimmer);}
+  .compare-cell.vidpal .cc-label{color:var(--vidpal);}
+
+  /* CLOSING */
+  .closing{padding:60px 0 40px;}
+  .closing-title{font-size:clamp(26px,3.6vw,36px); font-weight:700; max-width:600px;}
+  .closing-sub{color:var(--text-dim); font-size:15px; line-height:1.6; margin-top:14px; max-width:600px;}
+  .path-grid{margin-top:32px; display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .path-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px;}
+  .path-card.vidpal{border-color:var(--vidpal); background:var(--vidpal-soft);}
+  .path-name{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim);}
+  .path-card.vidpal .path-name{color:var(--vidpal);}
+  .path-list{margin-top:14px; display:grid; gap:9px; font-size:13.5px; color:var(--text-dim); line-height:1.5;}
+  .path-card.vidpal .path-list{color:var(--text);}
+
+  .cta-row{margin-top:28px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+  .cta-btn{
+    background:var(--vidpal); color:#fff; text-decoration:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;
+    padding:14px 26px; border-radius:10px; display:inline-block;
+    transition:background .15s;
+  }
+  .cta-btn:hover{background:#8f81ff;}
+  .cta-note{font-size:12.5px; color:var(--text-dimmer);}
+
+  footer{padding:36px 0 60px; border-top:1px solid var(--line); color:var(--text-dimmer); font-size:12px; text-align:center; font-family:'JetBrains Mono',monospace;}
+
+  @media (max-width:640px){
+    .vidpal-compare{grid-template-columns:1fr;}
+    .path-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow"><span class="rec"></span>90-day roadmap · action plan</div>
+    <h1>The 90-Day<br>Challenge</h1>
+    <p class="hero-sub">Twelve weeks, three phases, one video that's meant to change your channel's trajectory. Every week below has real steps to check off — and a note on where Vidpal can take the manual work off your hands.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressText">0 of 51 steps done</span>
+        <span style="display:flex; align-items:center; gap:12px;">
+          <span id="progressPct">0%</span>
+          <button type="button" id="resetBtn" class="mono" style="background:none; border:none; color:var(--text-dimmer); font-size:11px; cursor:pointer; text-decoration:underline; padding:0;">reset</button>
+        </span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="nav-strip">
+    <div class="wrap" style="padding:0;">
+      <div class="nav-scroll" id="navScroll"></div>
+    </div>
+  </div>
+
+  <div id="weeksContainer"></div>
+
+  <div class="closing">
+    <h2 class="closing-title">Two ways to run these 90 days.</h2>
+    <p class="closing-sub">Every phase above works whether you do it by hand or let Vidpal carry the repetitive parts. Here's the honest difference.</p>
+
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="path-name">Manual path</div>
+        <div class="path-list">
+          <div>Film, edit, and caption every video yourself, from research to export</div>
+          <div>Build B-roll and thumbnails from scratch each time</div>
+          <div>Manually clip and reformat anything you want to repost</div>
+          <div>Post on your own schedule, by hand, every time</div>
+        </div>
+      </div>
+      <div class="path-card vidpal">
+        <div class="path-name">Vidpal-assisted path</div>
+        <div class="path-list">
+          <div>Studio and Reddit Finder speed up research and scripting</div>
+          <div>Pro Editor and AI Editing handle trims, captions, and B-roll placement</div>
+          <div>AI Clips turns long footage into scored, ready-to-post shorts</div>
+          <div>Auto Reels and Image Posts keep the calendar moving on the weeks you can't</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta-btn" href="https://vidpal.ai?atp=y65N9R" target="_blank" rel="noopener">Try Vidpal</a>
+      <span class="cta-note">Use code <strong style="color:var(--vidpal);">VANTAGE40</strong> for 10% off. Neither path guarantees results — the challenge itself is still the work. Vidpal just removes hours of manual editing along the way.</span>
+    </div>
+  </div>
+
+  <footer>CHECK IT OFF · SHIP IT · REPEAT — built from the 90-day roadmap</footer>
+</div>
+
+<script>
+const phaseInfo = {
+  1:{name:'Foundations', color:'var(--p1)'},
+  2:{name:'Sprint Mode', color:'var(--p2)'},
+  3:{name:'The Banger', color:'var(--p3)'}
+};
+
+const weeks = [
+  { phase:1, num:1, day:'Day 1–7', title:'Declare Commitment',
+    context:"Most creators who fail this challenge don't fail because they can't make videos — they fail because they quietly give up. A public, written commitment is the fix.",
+    checklist:[
+      "Write down exactly what you're committing to for the next 90 days",
+      "Post it publicly — a community post, story, tweet, or Discord message",
+      "If you don't have an audience yet, tell one real person instead",
+      "Note today's date so you can look back on it in week 12"
+    ],
+    vidpal:null
+  },
+  { phase:1, num:2, day:'Day 8–14', title:'Expand Your Taste',
+    context:"Before you can make great videos, you need to understand why videos work. This week is pure research — watching like a creator, not a viewer.",
+    checklist:[
+      "Watch at least 30 videos, including formats outside your niche",
+      "For each one, note why you clicked and why you stayed or left",
+      "Start a swipe file of titles, hooks, and thumbnails that pulled you in",
+      "Save 3–5 creators whose editing choices you want to study further"
+    ],
+    vidpal:{
+      text:"Reddit Finder surfaces the exact communities your audience already lives in — real subreddits, real member counts — so your research starts from what people actually care about instead of guessing.",
+      manual:"Manually browsing forums and platforms hoping to spot patterns",
+      vidpalWay:"Type your niche into Reddit Finder and get ranked communities with notes, saved for later"
+    }
+  },
+  { phase:1, num:3, day:'Day 15–21', title:'Build Your Recipe',
+    context:"Your recipe is the combination of audience, value, format, vibe, and differentiator that makes your channel unmistakably yours.",
+    checklist:[
+      "Define who you're making videos for and what they're struggling with",
+      "Name the value viewers get — insight, entertainment, or something else",
+      "Pick one or two formats that play to your actual strengths",
+      "Write 1–3 draft recipes to test over the coming weeks"
+    ],
+    vidpal:{
+      text:"If 'faceless' or 'AI-presented' shows up anywhere in your recipe, AI Avatars makes that format usable immediately — pick a face, write or generate a script, and get a lip-synced presenter with zero filming.",
+      manual:"Filming yourself, or scripting and recording a voiceover from scratch",
+      vidpalWay:"Pick an avatar and voice, type or generate the script, get a finished presenter video"
+    }
+  },
+  { phase:1, num:4, day:'Day 22–28', title:'Generate 8 Ideas',
+    context:"Every idea needs to pass three checks: does it test your recipe, does it have real breakout potential, and can you actually make it at double speed?",
+    checklist:[
+      "Draft at least 8 ideas, covering every recipe you're testing",
+      "For each, find a title or concept that's already hit your target view count",
+      "Filter every idea through feasibility — can you script, film, and edit it fast?",
+      "Cut or simplify anything too complex for sprint pace"
+    ],
+    vidpal:{
+      text:"Studio turns an idea, script, or article link straight into a finished video, and Library's licensed footage means an idea doesn't get cut just because you can't film it yourself — both push more of your 8 ideas past the feasibility check.",
+      manual:"Scoping each idea against your own filming and editing capacity",
+      vidpalWay:"Drop the idea into Studio, choose stock or AI visuals, get a testable video the same day"
+    }
+  },
+  { phase:2, num:5, day:'Day 29–35', title:'Sprint Begins',
+    context:"Sprint mode doubles your upload cadence for five weeks. This week is about making the public declaration and getting the first sprint video out.",
+    checklist:[
+      "Post a public update announcing your sprint — double cadence, five weeks",
+      "Pick your two upload days for the week and block time for both",
+      "Set a single learning goal for your first sprint video",
+      "Publish it, even if it's not perfect"
+    ],
+    vidpal:{
+      text:"Auto Reels can hold your posting cadence steady in the background — set your schedule once, and a fresh reel goes out at each slot even on the days sprint mode eats your whole afternoon.",
+      manual:"Manually scripting, filming, editing, and posting on both weekly slots",
+      vidpalWay:"Set narrator voice, caption style, and schedule once — Vidpal fills the slots automatically"
+    }
+  },
+  { phase:2, num:6, day:'Day 36–42', title:'Keep Shipping',
+    context:"The novelty wears off around the third upload. The job now is simple: set a learning goal, make the video, ship it.",
+    checklist:[
+      "Set one specific thing you're testing before you script",
+      "Make the video without chasing perfect",
+      "Publish on schedule, even if it feels unfinished",
+      "Resist the urge to reshoot — save that instinct for the banger phase"
+    ],
+    vidpal:{
+      text:"Pro Editor auto-trims dead air, drops B-roll on the right words, and animates captions — the exact editing hours that make double-cadence weeks feel unsustainable.",
+      manual:"Manually cutting silences, syncing B-roll, and styling captions clip by clip",
+      vidpalWay:"Drop the raw cut into Pro Editor and get trims, B-roll, and captions handled automatically"
+    }
+  },
+  { phase:2, num:7, day:'Day 43–49', title:'Reflect Every Upload',
+    context:"This is the step that turns a pile of videos into an actual improvement loop. Skipping it is the most common way sprint mode gets wasted.",
+    checklist:[
+      "Spend 20–30 minutes after each upload on a written reflection",
+      "Log what worked, what flopped, and why",
+      "Write down what you'd change with more time — you'll need this in phase 3",
+      "Track how the audience actually responded, not just how you feel about it"
+    ],
+    vidpal:null
+  },
+  { phase:2, num:8, day:'Day 50–56', title:'Update Your Audience',
+    context:"A regular progress update keeps you accountable and turns viewers into people rooting for you.",
+    checklist:[
+      "Share a quick update after each upload — even '4 of 8 done' counts",
+      "Pull one honest takeaway from this week's reflection to share",
+      "Ask your audience one direct question to boost engagement",
+      "Keep it short — this isn't the main content, just a pulse check"
+    ],
+    vidpal:{
+      text:"Image Posts turns a topic into a designed carousel — hook, facts, call to action — automatically, so a progress update doesn't cost you a design session on top of everything else this week.",
+      manual:"Designing a carousel or writing an update post from a blank page",
+      vidpalWay:"Type the topic, get a branded, ready-to-publish carousel in minutes"
+    }
+  },
+  { phase:2, num:9, day:'Day 57–63', title:'Buffer Week',
+    context:"Built-in room to catch up on anything you fell behind on. Sprint mode is designed to bend, not break, when life happens.",
+    checklist:[
+      "Count how many sprint uploads you actually hit",
+      "If you're behind, pick the fastest remaining ideas to close the gap",
+      "If you're on track, use the slack time to tighten your weakest video so far",
+      "Do one more reflection covering the sprint as a whole"
+    ],
+    vidpal:{
+      text:"If you've got any long recording sitting unused — a stream, a podcast, an old sit-down video — AI Clips can turn a single one into several scored, ready-to-post shorts, which is often the fastest way to close a sprint gap.",
+      manual:"Filming and editing new catch-up videos from scratch under time pressure",
+      vidpalWay:"Run one long recording through AI Clips and get multiple ready shorts back"
+    }
+  },
+  { phase:3, num:10, day:'Day 64–70', title:'Pick The Idea',
+    context:"Go back to your week 4 idea list for the one that felt too ambitious for sprint pace but made your heart perk up when you saw it.",
+    checklist:[
+      "Re-read your full idea list from week 4",
+      "Shortlist ideas backed by real proof of breakout potential",
+      "Pick the one you're most excited to spend two weeks on",
+      "Pull your finalized recipe from your reflections to apply to it"
+    ],
+    vidpal:null
+  },
+  { phase:3, num:11, day:'Day 71–84', title:'Make The Banger',
+    context:"Slow all the way down. This is the video where every improvement from your reflections finally gets applied at once.",
+    checklist:[
+      "Apply your finalized recipe — audience, value, format, vibe, differentiator",
+      "Address the 'what I'd do with more time' notes from your reflections",
+      "Invest in deeper research, better shots, or more intentional sound design",
+      "Get a second opinion before you publish"
+    ],
+    vidpal:{
+      text:"Studio's full editor is where the extra two weeks actually pay off — swap scenes, fine-tune the voiceover and captions, and choose real footage or AI-generated visuals scene by scene instead of settling for whatever you could film in one take.",
+      manual:"Manually sourcing footage, editing every scene, and mixing sound by hand",
+      vidpalWay:"Build scene by scene in Studio with swappable visuals, voiceover, and captions live in the preview"
+    }
+  },
+  { phase:3, num:12, day:'Day 85–90', title:'Reflect & Decide',
+    context:"Review the whole 90 days, then decide the upload rhythm you want to carry forward. There's no single right answer here.",
+    checklist:[
+      "Re-watch your uploads from day 1 with fresh eyes",
+      "Compare how quantity (sprint) and quality (banger) each felt to make",
+      "Decide your post-challenge upload schedule",
+      "Write down the one thing you're proudest of from these 90 days"
+    ],
+    vidpal:{
+      text:"Your banger video doesn't have to stop working after day 90 — running it through AI Clips gives you a stack of shorts to keep publishing while you plan what comes next.",
+      manual:"Manually re-cutting the banger video into shorts, one at a time",
+      vidpalWay:"One pass through AI Clips turns it into a run of scored, ready shorts"
+    }
+  }
+];
+
+const navScroll = document.getElementById('navScroll');
+const weeksContainer = document.getElementById('weeksContainer');
+let totalSteps = 0;
+let checkedSteps = 0;
+
+const STORAGE_KEY = 'ninetyDayChallenge_progress_v1';
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){
+    return {};
+  }
+}
+function saveProgress(state){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    /* storage unavailable — progress just won't persist this session */
+  }
+}
+const savedProgress = loadProgress();
+
+weeks.forEach(w => {
+  totalSteps += w.checklist.length;
+
+  // nav pill
+  const pill = document.createElement('button');
+  pill.type = 'button';
+  pill.className = 'nav-pill mono';
+  pill.id = 'nav' + w.num;
+  pill.textContent = 'W' + String(w.num).padStart(2,'0');
+  pill.addEventListener('click', () => {
+    const target = document.getElementById('week' + w.num);
+    if(target){
+      const navHeight = document.querySelector('.nav-strip').offsetHeight;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+      window.scrollTo({top: y, behavior: 'smooth'});
+    }
+  });
+  navScroll.appendChild(pill);
+
+  // week section
+  const section = document.createElement('div');
+  section.className = 'week';
+  section.id = 'week' + w.num;
+  const info = phaseInfo[w.phase];
+
+  let vidpalHtml = '';
+  if(w.vidpal){
+    vidpalHtml = `
+      <div class="vidpal-box">
+        <div class="vidpal-label"><span class="vidpal-mark"></span>Where Vidpal helps</div>
+        <div class="vidpal-text">${w.vidpal.text}</div>
+        <div class="vidpal-compare">
+          <div class="compare-cell manual"><span class="cc-label mono">Manual</span>${w.vidpal.manual}</div>
+          <div class="compare-cell vidpal"><span class="cc-label mono">With Vidpal</span>${w.vidpal.vidpalWay}</div>
+        </div>
+      </div>`;
+  }
+
+  section.innerHTML = `
+    <div class="week-head">
+      <div class="week-tag">
+        <span class="swatch" style="background:${info.color}"></span>
+        <span class="phase-name">${info.name} · Week ${w.num}</span>
+      </div>
+      <span class="week-day mono">${w.day}</span>
+    </div>
+    <div class="week-title">${w.title}</div>
+    <p class="week-context">${w.context}</p>
+    <div class="checklist" data-week="${w.num}">
+      ${w.checklist.map((item, i) => `
+        <div class="check-item${savedProgress[w.num + '-' + i] ? ' checked' : ''}" data-step="${w.num}-${i}">
+          <span class="check-box">✓</span>
+          <span class="check-text">${item}</span>
+        </div>
+      `).join('')}
+    </div>
+    ${vidpalHtml}
+  `;
+  weeksContainer.appendChild(section);
+});
+
+document.getElementById('progressText').textContent = '0 of ' + totalSteps + ' steps done';
+checkedSteps = weeksContainer.querySelectorAll('.check-item.checked').length;
+
+weeksContainer.querySelectorAll('.check-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasChecked = item.classList.contains('checked');
+    item.classList.toggle('checked');
+    checkedSteps += wasChecked ? -1 : 1;
+    savedProgress[item.dataset.step] = !wasChecked;
+    saveProgress(savedProgress);
+    updateProgress();
+  });
+});
+updateProgress();
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  for(const key in savedProgress) delete savedProgress[key];
+  saveProgress(savedProgress);
+  weeksContainer.querySelectorAll('.check-item.checked').forEach(i => i.classList.remove('checked'));
+  checkedSteps = 0;
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct = Math.round((checkedSteps / totalSteps) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = checkedSteps + ' of ' + totalSteps + ' steps done';
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  weeks.forEach(w => {
+    const items = weeksContainer.querySelectorAll('[data-step^="' + w.num + '-"]');
+    const allChecked = Array.from(items).every(i => i.classList.contains('checked'));
+    document.getElementById('nav' + w.num).classList.toggle('done', allChecked);
+  });
+}
+</script>
+</body>
+</html>
